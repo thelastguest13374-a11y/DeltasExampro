@@ -16,20 +16,19 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 
-// Inject namespace SEBELUM project dievaluasi
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
 subprojects {
     afterEvaluate {
         if (plugins.hasPlugin("com.android.library")) {
             val android = extensions.findByName("android") as? com.android.build.gradle.LibraryExtension
-            if (android != null && android.namespace == null) {
-                android.namespace = group.toString().ifEmpty { "com.example.${name}" }
+            if (android != null && android.namespace.isNullOrEmpty()) {
+                android.namespace = project.group.toString().ifEmpty { "com.example.${project.name.replace("-", "_")}" }
             }
         }
     }
-}
-
-subprojects {
-    project.evaluationDependsOn(":app")
 }
 
 tasks.register<Delete>("clean") {
