@@ -42,6 +42,15 @@ flutter {
     source = "../.."
 }
 
+subprojects {
+    afterEvaluate {
+        val android = extensions.findByName("android") as? com.android.build.gradle.BaseExtension
+        if (android != null && android.namespace == null) {
+            android.namespace = group.toString()
+        }
+    }
+}
+
 // <-- BARIS 2 YANG DITAMBAHKAN (BLOK DEPENDENCIES)
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
