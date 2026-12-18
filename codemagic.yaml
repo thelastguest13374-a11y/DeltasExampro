@@ -38,17 +38,20 @@ workflows:
                   versionCode = flutter.versionCode
                   versionName = flutter.versionName
               }
+
               buildTypes {
                   release {
                       signingConfig = signingConfigs.getByName("debug")
                   }
               }
           }
-          kotlin {                     
-             compilerOptions {
-                jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-            }
+
+          kotlin {
+              compilerOptions {
+                  jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+              }
           }
+
           flutter {
               source = "../.."
           }
@@ -62,13 +65,18 @@ workflows:
           cat << 'EOF' >> android/build.gradle.kts
 
           subprojects {
-              afterEvaluate {
+              val configureNamespace: org.gradle.api.Project.() -> Unit = {
                   if (plugins.hasPlugin("com.android.library")) {
                       val android = extensions.findByName("android") as? com.android.build.gradle.LibraryExtension
                       if (android != null && android.namespace.isNullOrEmpty()) {
-                          android.namespace = project.group.toString().ifEmpty { "com.example.${project.name.replace("-", "_")}" }
+                          android.namespace = group.toString().ifEmpty { "com.example.${name.replace("-", "_")}" }
                       }
                   }
+              }
+              if (state.executed) {
+                  configureNamespace()
+              } else {
+                  afterEvaluate { configureNamespace() }
               }
           }
           EOF
