@@ -1,0 +1,81 @@
+workflows:
+  android-exambro:
+    name: Build Exambro APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Hapus folder android lama dan buat ulang yang bersih
+        script: |
+          rm -rf android
+          flutter create . --platforms=android
+      - name: Aktifkan Java 17 & Core Library Desugaring
+        script: |
+          cat << 'EOF' > android/app/build.gradle.kts
+          plugins {
+              id("com.android.application")
+              id("kotlin-android")
+              id("dev.flutter.flutter-gradle-plugin")
+          }
+
+          android {
+              namespace = "com.example.exambro_pro"
+              compileSdk = flutter.compileSdkVersion
+              ndkVersion = flutter.ndkVersion
+
+              compileOptions {
+                  isCoreLibraryDesugaringEnabled = true
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+
+              defaultConfig {
+                  applicationId = "com.example.exambro_pro"
+                  minSdk = flutter.minSdkVersion
+                  targetSdk = flutter.targetSdkVersion
+                  versionCode = flutter.versionCode
+                  versionName = flutter.versionName
+              }
+
+              buildTypes {
+                  release {
+                      signingConfig = signingConfigs.getByName("debug")
+                  }
+              }
+          }
+
+          flutter {
+              source = "../.."
+          }
+
+          dependencies {
+              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+          }
+          EOF
+      - name: Pastikan plugin lama dapat Namespace otomatis
+        script: |
+          cat << 'EOF' >> android/build.gradle.kts
+
+          subprojects {
+              afterEvaluate {
+                  if (plugins.hasPlugin("com.android.library")) {
+                      val android = extensions.findByName("android") as? com.android.build.gradle.LibraryExtension
+                      if (android != null && android.namespace.isNullOrEmpty()) {
+                          android.namespace = project.group.toString().ifEmpty { "com.example.${project.name.replace("-", "_")}" }
+                      }
+                  }
+              }
+          }
+          EOF
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build APK Debug
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
