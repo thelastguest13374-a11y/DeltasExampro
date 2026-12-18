@@ -60,23 +60,34 @@ workflows:
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Pastikan plugin lama dapat Namespace otomatis
+      - name: Pastikan plugin lama dapat Namespace & Java 17 otomatis
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
           subprojects {
-              val configureNamespace: org.gradle.api.Project.() -> Unit = {
+              val configurePlugin: org.gradle.api.Project.() -> Unit = {
                   if (plugins.hasPlugin("com.android.library")) {
                       val android = extensions.findByName("android") as? com.android.build.gradle.LibraryExtension
-                      if (android != null && android.namespace.isNullOrEmpty()) {
-                          android.namespace = group.toString().ifEmpty { "com.example.${name.replace("-", "_")}" }
+                      if (android != null) {
+                          if (android.namespace.isNullOrEmpty()) {
+                              android.namespace = group.toString().ifEmpty { "com.example.${name.replace("-", "_")}" }
+                          }
+                          android.compileOptions {
+                              sourceCompatibility = JavaVersion.VERSION_17
+                              targetCompatibility = JavaVersion.VERSION_17
+                          }
+                      }
+                  }
+                  tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).configureEach {
+                      compilerOptions {
+                          jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
                       }
                   }
               }
               if (state.executed) {
-                  configureNamespace()
+                  configurePlugin()
               } else {
-                  afterEvaluate { configureNamespace() }
+                  afterEvaluate { configurePlugin() }
               }
           }
           EOF
