@@ -95,6 +95,6 @@ workflows:
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build APK Debug
-        script: flutter build apk --debug
+        script: flutter build apk --release --split-per-abi
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
+      - build/**/outputs/**/*.apk
