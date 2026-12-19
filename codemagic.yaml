@@ -25,12 +25,13 @@ workflows:
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Pastikan plugin lama dapat Namespace, compileSdk 36, JVM Target cocok & skip Lint
+      - name: Pastikan plugin lama dapat Namespace, compileSdk 36, JVM Target otomatis & skip Lint
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
           subprojects {
               val configurePlugin: org.gradle.api.Project.() -> Unit = {
+                  var targetJvm = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
                   if (plugins.hasPlugin("com.android.library")) {
                       val android = extensions.findByName("android") as? com.android.build.gradle.LibraryExtension
                       if (android != null) {
@@ -40,6 +41,18 @@ workflows:
                                   android.namespace = group.toString().ifEmpty { "com.example.${name.replace("-", "_")}" }
                               }
                           }
+                          val src = android.compileOptions.sourceCompatibility.toString()
+                          targetJvm = when {
+                              src.contains("1.8") || src.contains("8") -> org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
+                              src.contains("11") -> org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+                              src.contains("21") -> org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+                              else -> org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+                          }
+                      }
+                  }
+                  tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+                      compilerOptions {
+                          jvmTarget.set(targetJvm)
                       }
                   }
                   tasks.configureEach {
@@ -49,14 +62,6 @@ workflows:
                   }
               }
               if (state.executed) configurePlugin() else afterEvaluate { configurePlugin() }
-          }
-
-          subprojects {
-              tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-                  compilerOptions {
-                      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-                  }
-              }
           }
           EOF
       - name: Get Flutter packages
