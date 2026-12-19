@@ -15,11 +15,17 @@ workflows:
         script: |
           cat << 'EOF' >> android/app/build.gradle.kts
 
+          android {
+              compileOptions {
+                  isCoreLibraryDesugaringEnabled = true
+              }
+          }
+
           dependencies {
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Pastikan plugin lama dapat Namespace, Java 17, compileSdk 36 & skip Lint
+      - name: Pastikan plugin lama dapat Namespace, compileSdk 36 & skip Lint
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
@@ -28,23 +34,11 @@ workflows:
                   if (plugins.hasPlugin("com.android.library")) {
                       val android = extensions.findByName("android") as? com.android.build.gradle.LibraryExtension
                       if (android != null) {
-                          android.compileSdk = 36
+                          runCatching { android.compileSdk = 36 }
                           if (android.namespace.isNullOrEmpty()) {
-                              android.namespace = group.toString().ifEmpty { "com.example.${name.replace("-", "_")}" }
-                          }
-                          android.compileOptions {
-                              sourceCompatibility = JavaVersion.VERSION_17
-                              targetCompatibility = JavaVersion.VERSION_17
-                          }
-                      }
-                  }
-                  if (plugins.hasPlugin("com.android.application")) {
-                      val android = extensions.findByName("android") as? com.android.build.gradle.AppExtension
-                      if (android != null) {
-                          android.compileOptions {
-                              isCoreLibraryDesugaringEnabled = true
-                              sourceCompatibility = JavaVersion.VERSION_17
-                              targetCompatibility = JavaVersion.VERSION_17
+                              runCatching {
+                                  android.namespace = group.toString().ifEmpty { "com.example.${name.replace("-", "_")}" }
+                              }
                           }
                       }
                   }
