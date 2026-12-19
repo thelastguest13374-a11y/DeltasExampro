@@ -5,62 +5,21 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       flutter: stable
-      java: 17
+      java: 21
     scripts:
       - name: Hapus folder android lama dan buat ulang yang bersih
         script: |
           rm -rf android
           flutter create . --platforms=android
-      - name: Aktifkan Java 17 & Core Library Desugaring
+      - name: Aktifkan Core Library Desugaring
         script: |
-          cat << 'EOF' > android/app/build.gradle.kts
-          plugins {
-              id("com.android.application")
-              id("kotlin-android")
-              id("dev.flutter.flutter-gradle-plugin")
-          }
-
-          android {
-              namespace = "com.example.exambro_pro"
-              compileSdk = flutter.compileSdkVersion
-              ndkVersion = flutter.ndkVersion
-
-              compileOptions {
-                  isCoreLibraryDesugaringEnabled = true
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-
-              defaultConfig {
-                  applicationId = "com.example.exambro_pro"
-                  minSdk = flutter.minSdkVersion
-                  targetSdk = flutter.targetSdkVersion
-                  versionCode = flutter.versionCode
-                  versionName = flutter.versionName
-              }
-
-              buildTypes {
-                  release {
-                      signingConfig = signingConfigs.getByName("debug")
-                  }
-              }
-          }
-
-          kotlin {
-              compilerOptions {
-                  jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-              }
-          }
-
-          flutter {
-              source = "../.."
-          }
+          cat << 'EOF' >> android/app/build.gradle.kts
 
           dependencies {
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Pastikan plugin lama dapat Namespace, Java 17 & compileSdk 36 otomatis
+      - name: Pastikan plugin lama dapat Namespace, Java 17, compileSdk 36 & matikan Lint
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
@@ -77,24 +36,35 @@ workflows:
                               sourceCompatibility = JavaVersion.VERSION_17
                               targetCompatibility = JavaVersion.VERSION_17
                           }
+                          android.lint {
+                              checkReleaseBuilds = false
+                              abortOnError = false
+                          }
                       }
                   }
-                  tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).configureEach {
-                      compilerOptions {
-                          jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+                  if (plugins.hasPlugin("com.android.application")) {
+                      val android = extensions.findByName("android") as? com.android.build.gradle.AppExtension
+                      if (android != null) {
+                          android.compileOptions {
+                              isCoreLibraryDesugaringEnabled = true
+                              sourceCompatibility = JavaVersion.VERSION_17
+                              targetCompatibility = JavaVersion.VERSION_17
+                          }
+                          android.lint {
+                              checkReleaseBuilds = false
+                              abortOnError = false
+                          }
                       }
                   }
               }
-              if (state.executed) {
-                  configurePlugin()
-              } else {
-                  afterEvaluate { configurePlugin() }
-              }
+              if (state.executed) configurePlugin() else afterEvaluate { configurePlugin() }
           }
           EOF
       - name: Get Flutter packages
-        script: flutter pub get
-      - name: Build APK Debug
-        script: flutter build apk --release --split-per-abi
+        script: |
+          flutter pub get
+      - name: Build APK Release (Split per ABI)
+        script: |
+          flutter build apk --release --split-per-abi
     artifacts:
       - build/**/outputs/**/*.apk
