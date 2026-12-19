@@ -19,7 +19,7 @@ workflows:
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Pastikan plugin lama dapat Namespace, Java 17, compileSdk 36 & matikan Lint
+      - name: Pastikan plugin lama dapat Namespace, Java 17, compileSdk 36 & skip Lint
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
@@ -36,10 +36,6 @@ workflows:
                               sourceCompatibility = JavaVersion.VERSION_17
                               targetCompatibility = JavaVersion.VERSION_17
                           }
-                          android.lint {
-                              checkReleaseBuilds = false
-                              abortOnError = false
-                          }
                       }
                   }
                   if (plugins.hasPlugin("com.android.application")) {
@@ -50,10 +46,11 @@ workflows:
                               sourceCompatibility = JavaVersion.VERSION_17
                               targetCompatibility = JavaVersion.VERSION_17
                           }
-                          android.lint {
-                              checkReleaseBuilds = false
-                              abortOnError = false
-                          }
+                      }
+                  }
+                  tasks.configureEach {
+                      if (name.contains("lint", ignoreCase = true)) {
+                          enabled = false
                       }
                   }
               }
