@@ -11,6 +11,9 @@ workflows:
         script: |
           rm -rf android
           flutter create . --platforms=android
+      - name: Tambahkan izin INTERNET ke AndroidManifest.xml
+        script: |
+          sed -i.bak 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
       - name: Aktifkan Core Library Desugaring
         script: |
           cat << 'EOF' >> android/app/build.gradle.kts
