@@ -6,13 +6,13 @@ import 'package:http/http.dart' as http;
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter_tts/flutter_tts.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:volume_controller/volume_controller.dart';
 import 'package:kiosk_mode/kiosk_mode.dart';
 import 'package:no_screenshot/no_screenshot.dart';
 
 // GANTI dengan URL Firebase Realtime Database Anda (akhiri dengan /links.json)
-const String firebaseUrl = 'https://PROJECT-ANDA-default-rtdb.asia-southeast1.firebasedatabase.app/links.json';
+const String firebaseUrl = 'https://exambrodeltas-default-rtdb.asia-southeast1.firebasedatabase.app/links.json';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,7 +35,7 @@ class ExambroDeltasApp extends StatelessWidget {
 }
 
 // ==========================================
-// GAMBAR 1: HALAMAN UTAMA (SESUAI hal1.png)
+// GAMBAR 1: HALAMAN UTAMA (hal1.png)
 // ==========================================
 class HalamanUtama extends StatefulWidget {
   const HalamanUtama({super.key});
@@ -59,50 +59,66 @@ class _HalamanUtamaState extends State<HalamanUtama> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background persis dari gambar Canva hal1.png
           Image.asset(
             'assets/hal1.png',
             fit: BoxFit.cover,
           ),
-          // Area klik transparan tepat di atas tombol "Masuk ruang ujian" & "Tutup Aplikasi"
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final h = constraints.maxHeight;
-              final w = constraints.maxWidth;
-              return Stack(
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   // Tombol Masuk ruang ujian
-                  Positioned(
-                    top: h * 0.70,
-                    left: w * 0.10,
-                    right: w * 0.10,
-                    height: h * 0.075,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () {
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton(
+                      onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (_) => const HalamanPilihKelas()),
                         );
                       },
-                      child: const SizedBox.expand(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF0A7A43),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        elevation: 6,
+                      ),
+                      child: const Text(
+                        'Masuk ruang ujian',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
+                  const SizedBox(height: 14),
                   // Tombol Tutup Aplikasi
-                  Positioned(
-                    top: h * 0.79,
-                    left: w * 0.10,
-                    right: w * 0.10,
-                    height: h * 0.075,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => SystemNavigator.pop(),
-                      child: const SizedBox.expand(),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton(
+                      onPressed: () => SystemNavigator.pop(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFCC0000),
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        elevation: 6,
+                      ),
+                      child: const Text(
+                        'Tutup Aplikasi',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
+                  const SizedBox(height: 56), // Ruang untuk teks footer Canva
                 ],
-              );
-            },
+              ),
+            ),
           ),
         ],
       ),
@@ -111,7 +127,7 @@ class _HalamanUtamaState extends State<HalamanUtama> {
 }
 
 // ==========================================
-// GAMBAR 2: HALAMAN PILIH KELAS (SESUAI hal2.png)
+// GAMBAR 2: HALAMAN PILIH KELAS (hal2.png)
 // ==========================================
 class HalamanPilihKelas extends StatefulWidget {
   const HalamanPilihKelas({super.key});
@@ -169,59 +185,27 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background persis dari gambar Canva hal2.png
           Image.asset(
             'assets/hal2.png',
             fit: BoxFit.cover,
           ),
-          // Area klik transparan tepat di atas tombol KELAS X, XI, XII
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final h = constraints.maxHeight;
-              final w = constraints.maxWidth;
-              return Stack(
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  // KELAS X
-                  Positioned(
-                    top: h * 0.53,
-                    left: w * 0.11,
-                    right: w * 0.11,
-                    height: h * 0.075,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _bukaUjian('X'),
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
-                  // KELAS XI
-                  Positioned(
-                    top: h * 0.635,
-                    left: w * 0.11,
-                    right: w * 0.11,
-                    height: h * 0.075,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _bukaUjian('XI'),
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
-                  // KELAS XII
-                  Positioned(
-                    top: h * 0.735,
-                    left: w * 0.11,
-                    right: w * 0.11,
-                    height: h * 0.075,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _bukaUjian('XII'),
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
+                  _tombolKelas('KELAS X', const Color(0xFFCC0000), () => _bukaUjian('X')),
+                  const SizedBox(height: 18),
+                  _tombolKelas('KELAS XI', const Color(0xFFC9A200), () => _bukaUjian('XI')),
+                  const SizedBox(height: 18),
+                  _tombolKelas('KELAS XII', const Color(0xFF0A7A43), () => _bukaUjian('XII')),
+                  const SizedBox(height: 85), // Ruang untuk teks footer Canva
                 ],
-              );
-            },
+              ),
+            ),
           ),
-          // Tombol sinkronisasi kecil di pojok kanan atas
+          // Tombol sinkronisasi di pojok kanan atas
           Positioned(
             top: 32,
             right: 12,
@@ -240,10 +224,32 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
       ),
     );
   }
+
+  Widget _tombolKelas(String label, Color warna, VoidCallback onTap) {
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: warna,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          elevation: 6,
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+      ),
+    );
+  }
 }
 
 // ==========================================
-// GAMBAR 3: HALAMAN UJIAN (SESUAI hal3.png)
+// GAMBAR 3: HALAMAN UJIAN WEBVIEW (hal3.png)
 // ==========================================
 class HalamanUjianWebView extends StatefulWidget {
   final String kelas;
@@ -256,11 +262,11 @@ class HalamanUjianWebView extends StatefulWidget {
 }
 
 class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
-  static const Color _barColor = Color(0xFF3B7A62); // Hijau tua sesuai hal3.png
+  static const Color _barColor = Color(0xFF3B7A62);
 
   late final WebViewController _controller;
   final Battery _battery = Battery();
-  final FlutterTts _tts = FlutterTts();
+  final AudioPlayer _audioPlayer = AudioPlayer();
 
   int _batteryLevel = 100;
   bool _isOnline = true;
@@ -274,7 +280,6 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
     startKioskMode();
     _initWebView();
     _initStatusBar();
-    _initTts();
   }
 
   void _initWebView() {
@@ -309,15 +314,14 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
     }
   }
 
-  Future<void> _initTts() async {
-    await _tts.setLanguage('id-ID');
-    await _tts.setSpeechRate(0.48);
-    await _tts.setPitch(0.72); // Suara cowok
-  }
-
   Future<void> _keluarDenganSuara() async {
+    // Set volume HP ke 95%
     VolumeController().setVolume(0.95, showSystemUI: false);
-    await _tts.speak('Anda keluar dari exambrowser deltas');
+
+    // Putar file rekaman voice_Andrie.mp3
+    await _audioPlayer.play(AssetSource('voice_Andrie.mp3'));
+
+    // Tunggu suara selesai sebelum keluar dari ruang ujian
     await Future.delayed(const Duration(seconds: 3));
     await stopKioskMode();
     if (mounted) Navigator.pop(context);
@@ -326,7 +330,7 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
   @override
   void dispose() {
     _timer?.cancel();
-    _tts.stop();
+    _audioPlayer.dispose();
     super.dispose();
   }
 
@@ -339,7 +343,7 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
         body: SafeArea(
           child: Column(
             children: [
-              // TOP BAR HIJAU SESUAI hal3.png
+              // TOP BAR HIJAU
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 color: _barColor,
@@ -399,7 +403,7 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
                 child: WebViewWidget(controller: _controller),
               ),
 
-              // BOTTOM BAR HIJAU SESUAI hal3.png
+              // BOTTOM BAR HIJAU
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 color: _barColor,
