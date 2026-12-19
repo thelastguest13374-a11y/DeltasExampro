@@ -12,7 +12,7 @@ import 'package:kiosk_mode/kiosk_mode.dart';
 import 'package:no_screenshot/no_screenshot.dart';
 
 // GANTI dengan URL Firebase Realtime Database Anda (akhiri dengan /links.json)
-const String firebaseUrl = 'https://exambrodeltas-default-rtdb.asia-southeast1.firebasedatabase.app/links.json';
+const String firebaseUrl = 'https://PROJECT-ANDA-default-rtdb.asia-southeast1.firebasedatabase.app/links.json';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,22 +26,16 @@ class ExambroDeltasApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Exambro Deltas',
+      title: 'Exambro_Deltas',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF0A1931),
-        colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF00A8FF),
-          secondary: Color(0xFF1E3A5F),
-        ),
-      ),
+      theme: ThemeData(useMaterial3: true),
       home: const HalamanUtama(),
     );
   }
 }
 
 // ==========================================
-// GAMBAR 1: HALAMAN UTAMA & ATURAN UJIAN
+// GAMBAR 1: HALAMAN UTAMA (SESUAI hal1.png)
 // ==========================================
 class HalamanUtama extends StatefulWidget {
   const HalamanUtama({super.key});
@@ -62,157 +56,53 @@ class _HalamanUtamaState extends State<HalamanUtama> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF0A1931), Color(0xFF13294B), Color(0xFF0A1931)],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-            child: Column(
-              children: [
-                const SizedBox(height: 16),
-                // Logo Perisai
-                Container(
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFF00A8FF).withOpacity(0.15),
-                    border: Border.all(color: const Color(0xFF00A8FF), width: 2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF00A8FF).withOpacity(0.35),
-                        blurRadius: 20,
-                      ),
-                    ],
-                  ),
-                  child: const Icon(Icons.shield_rounded, size: 54, color: Color(0xFF00A8FF)),
-                ),
-                const SizedBox(height: 16),
-                const Text(
-                  'EXAMBRO DELTAS',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.8,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'SISTEM UJIAN SEKOLAH DIGITAL',
-                  style: TextStyle(fontSize: 12, letterSpacing: 1.5, color: Colors.white70),
-                ),
-                const SizedBox(height: 28),
-
-                // Kotak Petunjuk Aturan
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF162C4E).withOpacity(0.85),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: Colors.white24),
-                    ),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(Icons.info_outline, color: Color(0xFF00A8FF), size: 20),
-                              SizedBox(width: 8),
-                              Text(
-                                'PETUNJUK PELAKSANAAN UJIAN',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: Color(0xFF00A8FF),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Divider(color: Colors.white24, height: 24),
-                          _itemAturan('1', 'Gunakan jaringan internet yang stabil selama ujian berlangsung.'),
-                          _itemAturan('2', 'Pastikan daya baterai mencukupi untuk menyelesaikan ujian.'),
-                          _itemAturan('3', 'Dilarang keluar dari aplikasi atau membuka aplikasi lain saat ujian aktif.'),
-                          _itemAturan('4', 'Dilarang melakukan tangkapan layar (screenshot) atau merekam layar.'),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-
-                // Tombol Masuk Ruang Ujian
-                SizedBox(
-                  width: double.infinity,
-                  height: 54,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const HalamanPilihKelas()),
-                      );
-                    },
-                    icon: const Icon(Icons.login_rounded, color: Colors.white),
-                    label: const Text(
-                      'MASUK RUANG UJIAN',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00A8FF),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      elevation: 6,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                // Tombol Tutup Aplikasi
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: OutlinedButton.icon(
-                    onPressed: () => SystemNavigator.pop(),
-                    icon: const Icon(Icons.power_settings_new, color: Colors.redAccent),
-                    label: const Text(
-                      'TUTUP APLIKASI',
-                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.redAccent),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Colors.redAccent, width: 1.5),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _itemAturan(String nomor, String teks) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      body: Stack(
+        fit: StackFit.expand,
         children: [
-          CircleAvatar(
-            radius: 12,
-            backgroundColor: const Color(0xFF00A8FF),
-            child: Text(nomor, style: const TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold)),
+          // Background persis dari gambar Canva hal1.png
+          Image.asset(
+            'assets/hal1.png',
+            fit: BoxFit.cover,
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(teks, style: const TextStyle(fontSize: 14, color: Colors.white, height: 1.4)),
+          // Area klik transparan tepat di atas tombol "Masuk ruang ujian" & "Tutup Aplikasi"
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final h = constraints.maxHeight;
+              final w = constraints.maxWidth;
+              return Stack(
+                children: [
+                  // Tombol Masuk ruang ujian
+                  Positioned(
+                    top: h * 0.70,
+                    left: w * 0.10,
+                    right: w * 0.10,
+                    height: h * 0.075,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const HalamanPilihKelas()),
+                        );
+                      },
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                  // Tombol Tutup Aplikasi
+                  Positioned(
+                    top: h * 0.79,
+                    left: w * 0.10,
+                    right: w * 0.10,
+                    height: h * 0.075,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => SystemNavigator.pop(),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -221,7 +111,7 @@ class _HalamanUtamaState extends State<HalamanUtama> {
 }
 
 // ==========================================
-// GAMBAR 2: HALAMAN PILIH KELAS (X, XI, XII)
+// GAMBAR 2: HALAMAN PILIH KELAS (SESUAI hal2.png)
 // ==========================================
 class HalamanPilihKelas extends StatefulWidget {
   const HalamanPilihKelas({super.key});
@@ -231,13 +121,12 @@ class HalamanPilihKelas extends StatefulWidget {
 }
 
 class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
-  // Link default cadangan jika Firebase belum diisi
   Map<String, String> _links = {
     'X': 'https://sites.google.com/view/link-kelas-x',
     'XI': 'https://sites.google.com/view/link-kelas-xi',
     'XII': 'https://sites.google.com/view/link-kelas-xii',
   };
-  bool _loading = true;
+  bool _loading = false;
 
   @override
   void initState() {
@@ -258,7 +147,7 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
         });
       }
     } catch (_) {
-      // Tetap gunakan link cadangan jika offline / URL belum diset
+      // Gunakan link cadangan jika offline
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -277,94 +166,84 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0A1931),
-        elevation: 0,
-        title: const Text('PILIH KELAS UJIAN', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.sync),
-            tooltip: 'Sinkronkan Link',
-            onPressed: _ambilLinkDariWeb,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Background persis dari gambar Canva hal2.png
+          Image.asset(
+            'assets/hal2.png',
+            fit: BoxFit.cover,
+          ),
+          // Area klik transparan tepat di atas tombol KELAS X, XI, XII
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final h = constraints.maxHeight;
+              final w = constraints.maxWidth;
+              return Stack(
+                children: [
+                  // KELAS X
+                  Positioned(
+                    top: h * 0.53,
+                    left: w * 0.11,
+                    right: w * 0.11,
+                    height: h * 0.075,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _bukaUjian('X'),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                  // KELAS XI
+                  Positioned(
+                    top: h * 0.635,
+                    left: w * 0.11,
+                    right: w * 0.11,
+                    height: h * 0.075,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _bukaUjian('XI'),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                  // KELAS XII
+                  Positioned(
+                    top: h * 0.735,
+                    left: w * 0.11,
+                    right: w * 0.11,
+                    height: h * 0.075,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _bukaUjian('XII'),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+          // Tombol sinkronisasi kecil di pojok kanan atas
+          Positioned(
+            top: 32,
+            right: 12,
+            child: _loading
+                ? const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                  )
+                : IconButton(
+                    icon: const Icon(Icons.sync, color: Color(0xFF1F3B82)),
+                    tooltip: 'Sinkronkan Link',
+                    onPressed: _ambilLinkDariWeb,
+                  ),
           ),
         ],
-      ),
-      body: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(24),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF0A1931), Color(0xFF13294B)],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator(color: Color(0xFF00A8FF)))
-            : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    'Silakan pilih jenjang kelas Anda untuk memulai ujian:',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
-                  ),
-                  const SizedBox(height: 30),
-                  _tombolKelas('KELAS X', 'Ujian Tingkat Kelas 10', Icons.looks_one_rounded, () => _bukaUjian('X')),
-                  const SizedBox(height: 18),
-                  _tombolKelas('KELAS XI', 'Ujian Tingkat Kelas 11', Icons.looks_two_rounded, () => _bukaUjian('XI')),
-                  const SizedBox(height: 18),
-                  _tombolKelas('KELAS XII', 'Ujian Tingkat Kelas 12', Icons.looks_3_rounded, () => _bukaUjian('XII')),
-                ],
-              ),
-      ),
-    );
-  }
-
-  Widget _tombolKelas(String judul, String subjudul, IconData icon, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Color(0xFF16325B), Color(0xFF1E4885)]),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFF00A8FF).withOpacity(0.6), width: 1.5),
-          boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 10, offset: const Offset(0, 4)),
-          ],
-        ),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 26,
-              backgroundColor: const Color(0xFF00A8FF).withOpacity(0.2),
-              child: Icon(icon, color: const Color(0xFF00A8FF), size: 30),
-            ),
-            const SizedBox(width: 18),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(judul, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
-                  const SizedBox(height: 4),
-                  Text(subjudul, style: const TextStyle(fontSize: 13, color: Colors.white70)),
-                ],
-              ),
-            ),
-            const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF00A8FF)),
-          ],
-        ),
       ),
     );
   }
 }
 
 // ==========================================
-// GAMBAR 3: HALAMAN UJIAN WEBVIEW + TOP BAR + BOTTOM NAV + VOICE
+// GAMBAR 3: HALAMAN UJIAN (SESUAI hal3.png)
 // ==========================================
 class HalamanUjianWebView extends StatefulWidget {
   final String kelas;
@@ -377,6 +256,8 @@ class HalamanUjianWebView extends StatefulWidget {
 }
 
 class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
+  static const Color _barColor = Color(0xFF3B7A62); // Hijau tua sesuai hal3.png
+
   late final WebViewController _controller;
   final Battery _battery = Battery();
   final FlutterTts _tts = FlutterTts();
@@ -431,23 +312,15 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
   Future<void> _initTts() async {
     await _tts.setLanguage('id-ID');
     await _tts.setSpeechRate(0.48);
-    // Pitch lebih rendah (0.72) agar terdengar seperti suara cowok yang tegas
-    await _tts.setPitch(0.72);
+    await _tts.setPitch(0.72); // Suara cowok
   }
 
   Future<void> _keluarDenganSuara() async {
-    // Set volume HP ke 95%
     VolumeController().setVolume(0.95, showSystemUI: false);
-
-    // Putar suara cowok
     await _tts.speak('Anda keluar dari exambrowser deltas');
-
-    // Tunggu suara selesai sebelum keluar dari halaman ujian
     await Future.delayed(const Duration(seconds: 3));
     await stopKioskMode();
-    if (mounted) {
-      Navigator.pop(context);
-    }
+    if (mounted) Navigator.pop(context);
   }
 
   @override
@@ -462,29 +335,31 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: const Color(0xFF0A1931),
+        backgroundColor: Colors.white,
         body: SafeArea(
           child: Column(
             children: [
-              // TOP BAR: Tulisan EXAM + Indikator Wi-Fi, Baterai, Jam
+              // TOP BAR HIJAU SESUAI hal3.png
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                color: const Color(0xFF0A1931),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                color: _barColor,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
+                    const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.shield, color: Color(0xFF00A8FF), size: 20),
-                        const SizedBox(width: 8),
                         Text(
-                          'EXAM • KELAS ${widget.kelas}',
-                          style: const TextStyle(
+                          'Exambro_Deltas',
+                          style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                            letterSpacing: 1.2,
+                            fontSize: 16,
                             color: Colors.white,
                           ),
+                        ),
+                        Text(
+                          'Secure Examination Browser',
+                          style: TextStyle(fontSize: 10, color: Colors.white70),
                         ),
                       ],
                     ),
@@ -492,20 +367,23 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
                       children: [
                         Icon(
                           _isOnline ? Icons.wifi : Icons.wifi_off,
-                          color: _isOnline ? Colors.greenAccent : Colors.redAccent,
-                          size: 18,
+                          color: _isOnline ? Colors.black : Colors.redAccent,
+                          size: 20,
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 8),
                         Icon(
-                          _batteryLevel > 20 ? Icons.battery_std : Icons.battery_alert,
-                          color: _batteryLevel > 20 ? Colors.white : Colors.redAccent,
-                          size: 18,
+                          _batteryLevel > 20 ? Icons.battery_charging_full : Icons.battery_alert,
+                          color: Colors.black,
+                          size: 22,
                         ),
-                        Text('$_batteryLevel%', style: const TextStyle(fontSize: 12, color: Colors.white)),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 6),
                         Text(
                           _jamSekarang,
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF00A8FF)),
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
+                          ),
                         ),
                       ],
                     ),
@@ -514,33 +392,30 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
               ),
 
               if (_isLoadingPage)
-                const LinearProgressIndicator(color: Color(0xFF00A8FF), backgroundColor: Color(0xFF162C4E)),
+                const LinearProgressIndicator(color: _barColor, backgroundColor: Colors.black12),
 
-              // AREA FULL SOAL (GOOGLE SITE / GOOGLE FORM)
+              // AREA FULL SOAL G-FORM
               Expanded(
                 child: WebViewWidget(controller: _controller),
               ),
 
-              // BOTTOM BAR: Kembali, Lanjut, Muat Ulang, Keluar
+              // BOTTOM BAR HIJAU SESUAI hal3.png
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF0A1931),
-                  border: Border(top: BorderSide(color: Colors.white24)),
-                ),
+                color: _barColor,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _tombolNav(Icons.arrow_back_ios_new_rounded, 'Kembali', Colors.white, () async {
+                    _tombolNav(Icons.arrow_back, 'KEMBALI', Colors.white, () async {
                       if (await _controller.canGoBack()) _controller.goBack();
                     }),
-                    _tombolNav(Icons.arrow_forward_ios_rounded, 'Lanjut', Colors.white, () async {
-                      if (await _controller.canGoForward()) _controller.goForward();
-                    }),
-                    _tombolNav(Icons.refresh_rounded, 'Muat Ulang', const Color(0xFF00A8FF), () {
+                    _tombolNav(Icons.refresh, 'MUAT ULANG', Colors.white, () {
                       _controller.reload();
                     }),
-                    _tombolNav(Icons.exit_to_app_rounded, 'Keluar', Colors.redAccent, _keluarDenganSuara),
+                    _tombolNav(Icons.arrow_forward, 'LANJUT', Colors.white, () async {
+                      if (await _controller.canGoForward()) _controller.goForward();
+                    }),
+                    _tombolNav(Icons.logout, 'KELUAR', const Color(0xFFFF1A1A), _keluarDenganSuara),
                   ],
                 ),
               ),
@@ -554,15 +429,17 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
   Widget _tombolNav(IconData icon, String label, Color color, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color, size: 22),
-            const SizedBox(height: 4),
-            Text(label, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600)),
+            Icon(icon, color: color, size: 24),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.bold),
+            ),
           ],
         ),
       ),
