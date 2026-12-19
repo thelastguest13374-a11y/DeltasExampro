@@ -12,7 +12,7 @@ import 'package:kiosk_mode/kiosk_mode.dart';
 import 'package:no_screenshot/no_screenshot.dart';
 
 // GANTI dengan URL Firebase Realtime Database Anda (akhiri dengan /links.json)
-const String firebaseUrl = 'https://PROJECT-ANDA-default-rtdb.asia-southeast1.firebasedatabase.app/links.json';
+const String firebaseUrl = 'https://exambrodeltas-default-rtdb.asia-southeast1.firebasedatabase.app/links.json';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
