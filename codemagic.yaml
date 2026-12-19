@@ -25,7 +25,7 @@ workflows:
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Pastikan plugin lama dapat Namespace, compileSdk 36 & skip Lint
+      - name: Pastikan plugin lama dapat Namespace, compileSdk 36, JVM Target cocok & skip Lint
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
@@ -49,6 +49,14 @@ workflows:
                   }
               }
               if (state.executed) configurePlugin() else afterEvaluate { configurePlugin() }
+          }
+
+          subprojects {
+              tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+                  compilerOptions {
+                      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+                  }
+              }
           }
           EOF
       - name: Get Flutter packages
