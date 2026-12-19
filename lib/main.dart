@@ -65,7 +65,7 @@ class _HalamanUtamaState extends State<HalamanUtama> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 45),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -191,7 +191,7 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 45),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
