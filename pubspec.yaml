@@ -14,7 +14,7 @@ dependencies:
   http: ^1.2.2
   battery_plus: ^6.0.3
   connectivity_plus: ^6.1.0
-  flutter_tts: ^4.2.0
+  audioplayers: ^6.1.0
   volume_controller: ^2.0.8
   kiosk_mode: ^0.6.0
   no_screenshot: ^0.3.1
@@ -29,3 +29,4 @@ flutter:
   assets:
     - assets/hal1.png
     - assets/hal2.png
+    - assets/voice_Andrie.mp3
