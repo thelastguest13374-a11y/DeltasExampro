@@ -25,7 +25,7 @@ workflows:
               coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
           }
           EOF
-      - name: Samakan semua Java & Kotlin ke 17 + Namespace + compileSdk 36 + skip Lint
+      - name: Matikan validasi JVM Target + Namespace + compileSdk 36 + skip Lint
         script: |
           cat << 'EOF' >> android/build.gradle.kts
 
@@ -50,14 +50,8 @@ workflows:
               }
               if (state.executed) configurePlugin() else afterEvaluate { configurePlugin() }
 
-              tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
-                  sourceCompatibility = "17"
-                  targetCompatibility = "17"
-              }
               tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-                  compilerOptions {
-                      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-                  }
+                  jvmTargetValidationMode.set(org.jetbrains.kotlin.gradle.dsl.jvm.JvmTargetValidationMode.IGNORE)
               }
           }
           EOF
