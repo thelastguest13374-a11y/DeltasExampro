@@ -382,7 +382,7 @@ class _HalamanUjianWebViewState extends State<HalamanUjianWebView> {
                           ),
                         ),
                         Text(
-                          'Secure Examination Browser',
+                          'Created by : Andri Kurniawan',
                           style: TextStyle(fontSize: 10, color: Colors.white70),
                         ),
                       ],
