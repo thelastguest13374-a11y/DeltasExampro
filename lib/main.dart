@@ -220,7 +220,7 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
                   ),
                 ),
               ),
-              const SizedBox(height: 72), // Ruang untuk teks footer Canva
+              const SizedBox(height: 99), // Ruang untuk teks footer Canva
                 ],
               ),
             ),
