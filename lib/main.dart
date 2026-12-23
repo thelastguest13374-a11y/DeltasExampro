@@ -195,12 +195,32 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  _tombolKelas('KELAS X', const Color(0xFFCC0000), () => _bukaUjian('X')),
-                  const SizedBox(height: 18),
-                  _tombolKelas('KELAS XI', const Color(0xFFC9A200), () => _bukaUjian('XI')),
-                  const SizedBox(height: 18),
-                  _tombolKelas('KELAS XII', const Color(0xFF0A7A43), () => _bukaUjian('XII')),
-                  const SizedBox(height: 85), // Ruang untuk teks footer Canva
+              _tombolKelas('E - ASESMEN 1', const Color(0xFFCC0000), () => _bukaUjian('X')),
+              const SizedBox(height: 18),
+              _tombolKelas('E - ASESMEN 2', const Color(0xFFC9A200), () => _bukaUjian('XI')),
+              const SizedBox(height: 18),
+              _tombolKelas('E - ASESMEN 3', const Color(0xFF0A7A43), () => _bukaUjian('XII')),
+              const SizedBox(height: 18),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(Icons.arrow_back, color: Colors.white, size: 18),
+                label: const Text(
+                  'KEMBALI',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: Colors.white70, width: 1.5),
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 45), // Ruang untuk teks footer Canva
                 ],
               ),
             ),
