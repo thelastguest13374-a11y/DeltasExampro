@@ -65,7 +65,7 @@ class _HalamanUtamaState extends State<HalamanUtama> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 45),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 54),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -214,7 +214,7 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
                 ),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: Colors.white70, width: 1.5),
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 63),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
