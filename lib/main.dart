@@ -214,13 +214,13 @@ class _HalamanPilihKelasState extends State<HalamanPilihKelas> {
                 ),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: Colors.white70, width: 1.5),
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 63),
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
                 ),
               ),
-              const SizedBox(height: 45), // Ruang untuk teks footer Canva
+              const SizedBox(height: 63), // Ruang untuk teks footer Canva
                 ],
               ),
             ),
